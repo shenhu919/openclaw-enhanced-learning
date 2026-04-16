@@ -1,122 +1,125 @@
 # Enhanced Learning Skill for OpenClaw
 
-An OpenClaw skill that mimics Hermes Agent's learning loop and memory system, enabling self-learning capabilities without installing Hermes.
+## What is Enhanced Learning?
 
-## Why This Project?
+Enhanced Learning is an OpenClaw skill that mimics Hermes Agent's powerful self-learning capabilities. It enables OpenClaw agents to:
 
-Hermes Agent is an amazing AI Agent framework with 84.9k stars, but:
-- Some users face SSL connection issues when installing
-- Migration from OpenClaw may be complex
-- Hermes requires network dependencies
+- Learn from conversation history
+- Extract important insights into long-term memory
+- Analyze skill usage patterns and optimize skills
+- Create new skills from recurring task patterns
+- Run daily learning cycles automatically
 
-Enhanced Learning provides Hermes-like functionality while maintaining OpenClaw compatibility.
+## Why This Skill?
 
-## Features
+### Hermes Agent Limitations
+Hermes Agent is a powerful self-learning AI agent framework with 84.9k stars on GitHub. However:
+- **SSL Connection Issues**: Many users encounter SSL connection problems when installing Hermes
+- **Migration Complexity**: Migrating from OpenClaw to Hermes requires significant changes
+- **English Only**: Hermes lacks Chinese documentation and local support
 
-✅ **Three-layer memory system**:
-- Long-term memory: MEMORY.md (compressed, important information)
-- Daily memory: HEARTBEAT.md (daily tasks and status)
-- Temporary memory: Session context (current session details)
+### Enhanced Learning Solution
+Enhanced Learning solves these problems:
+- ✅ **No SSL Issues**: Works entirely within OpenClaw ecosystem
+- ✅ **No Migration**: Keeps your existing OpenClaw configuration intact  
+- ✅ **Chinese Support**: Full Chinese documentation and local support
+- ✅ **Hermes Features**: Mimics Hermes' core self-learning capabilities
 
-✅ **Memory summarization**:
-- Regularly summarizes session history
-- Extracts key information to MEMORY.md
-- Removes irrelevant information, keeping memory concise
+## Core Features
 
-✅ **Skill learning loop**:
-- Analyzes skill usage records
-- Optimizes SKILL.md files
-- Automatically adjusts skill behavior based on usage
+### 1. Three-layer Memory System
+- **Long-term Memory**: MEMORY.md (curated, important information)
+- **Daily Memory**: HEARTBEAT.md (daily tasks and status)
+- **Temporary Memory**: Session context (current conversation details)
 
-✅ **Automatic skill creation**:
-- Identifies repetitive task patterns
-- Creates new SKILL.md templates
-- Optimizes existing skills
+### 2. Memory Summarization
+- Regularly summarizes conversation history
+- Extracts key decisions, preferences, skills, and experiences
+- Removes irrelevant information to keep memory concise
 
-✅ **Skill statistics**:
-- Records skill usage frequency
-- Calculates efficiency scores
-- Provides optimization suggestions
+### 3. Skill Analytics
+- Records skill usage frequency and success rates
+- Analyzes skill execution time
+- Identifies redundant steps in skills
+- Optimizes SKILL.md file content
 
-✅ **Learning reports**:
-- Generates daily learning reports
-- Summarizes improvements and achievements
-- Provides actionable recommendations
-
-✅ **HEARTBEAT integration**:
-- Scheduled daily tasks
-- Automatic optimization loops
-- Integrated with OpenClaw's heartbeat system
-
-✅ **Complete test suite**:
-- All features tested and verified
-- Ready for immediate use
+### 4. Skill Creation
+- Identifies recurring task patterns
+- Analyzes task steps and required tools
+- Generates SKILL.md templates
+- Fills skill descriptions and usage methods
 
 ## Installation
 
-### Quick Install
-
 ```bash
 # Clone the repository
-git clone https://github.com/lingzi-digital-soul/openclaw-enhanced-learning.git
-
-# Copy to OpenClaw skills directory
-cp openclaw-enhanced-learning/* /root/.openclaw/workspace/skills/enhanced-learning/
-```
-
-### Manual Install
-
-```bash
-# Create directory
-mkdir -p /root/.openclaw/workspace/skills/enhanced-learning/
-
-# Copy all files
+git clone https://github.com/shenhu919/openclaw-enhanced-learning.git
 cd openclaw-enhanced-learning
-cp SKILL.md README.md enhanced_learning.py optimize.py test.py usage.md config.json implementation.md project-documentation.md deploy.sh LICENSE.md /root/.openclaw/workspace/skills/enhanced-learning/
+
+# Copy to your OpenClaw workspace
+cp -r enhanced-learning /your-openclaw-workspace/skills/
 ```
 
-### Deploy
-
-```bash
-bash deploy.sh
-```
-
-## Usage
+## Usage Examples
 
 ### Memory Summarization
 ```bash
+# Summarize current session, extract important information
 python3 enhanced_learning.py summarize-session
-```
 
-### Skill Analysis
-```bash
-python3 enhanced_learning.py analyze-skills
+# Regularly clean and optimize memory files
+python3 enhanced_learning.py optimize-memory
 ```
 
 ### Skill Optimization
 ```bash
+# Analyze skill usage patterns
+python3 enhanced_learning.py analyze-skills
+
+# Optimize a specific skill file
 python3 enhanced_learning.py optimize-skill [skill-name]
-python3 optimize.py  # Optimize top 5 most-used skills
-```
 
-### Skill Creation
-```bash
+# Create new skill template
 python3 enhanced_learning.py create-skill [task-description]
+
+# Optimize most frequently used skills
+python3 optimized.py
 ```
 
-### Learning Reports
+### Learning Loop
 ```bash
+# Start learning loop monitoring
+python3 enhanced_learning.py start-learning-loop
+
+# Analyze historical conversation records
+python3 enhanced_learning.py analyze-history
+
+# Generate learning report
 python3 enhanced_learning.py generate-report
 ```
 
-### HEARTBEAT Integration
+## Cron Integration
 
-Add to HEARTBEAT.md:
+Add to your OpenClaw HEARTBEAT.md:
+
 ```bash
-# Enhanced Learning scheduled tasks (daily at 18:00)
-0 18 * * * python3 /root/.openclaw/workspace/skills/enhanced-learning/enhanced_learning.py summarize-session >> /root/.openclaw/workspace/logs/learning/summary.log 2>&1
-0 18 * * * python3 /root/.openclaw/workspace/skills/enhanced-learning/enhanced_learning.py analyze-skills >> /root/.openclaw/workspace/logs/learning/analysis.log 2>&1
-0 18 * * * python3 /root/.openclaw/workspace/skills/enhanced-learning/enhanced_learning.py generate-report >> /root/.openclaw/workspace/logs/learning/report.log 2>&1
+# Enhanced Learning定时任务（每天18:00执行）
+0 18 * * * python3 enhanced_learning.py summarize-session >> logs/learning/summary.log 2>&1
+0 18 * * * python3 enhanced_learning.py analyze-skills >> logs/learning/analysis.log 2>&1
+0 18 * * * python3 enhanced_learning.py generate-report >> logs/learning/report.log 2>&1
+```
+
+## Configuration
+
+```json
+{
+  "memory_summary_frequency": "weekly",
+  "skill_analysis_frequency": "daily", 
+  "learning_loop_enabled": true,
+  "max_memory_entries": 100,
+  "min_success_rate": 0.7,
+  "auto_skill_creation": true
+}
 ```
 
 ## Testing
@@ -125,117 +128,60 @@ Add to HEARTBEAT.md:
 python3 test.py
 ```
 
-Test results:
-✓ Directory structure ✓
-✓ Session summarization ✓
-✓ Skill analysis ✓
-✓ Skill creation ✓
-✓ Report generation ✓
-✓ Skill optimization ✓
+## Architecture
 
-## Configuration
+Enhanced Learning uses a three-phase approach:
 
-```json
-{
-  "memory_summary_frequency": "weekly",
-  "skill_analysis_frequency": "daily",
-  "learning_loop_enabled": true,
-  "max_memory_entries": 100,
-  "min_success_rate": 0.7,
-  "auto_skill_creation": true
-}
-```
+### Phase 1: Memory System Enhancement
+- Create layered memory architecture
+- Implement memory summarization
+- Test memory optimization effectiveness
 
-## Project Background
+### Phase 2: Skill Learning Loop
+- Record skill usage patterns
+- Analyze skill efficiency  
+- Optimize skill files
 
-### Hermes Agent Research
-Hermes Agent by Nous Research has:
-- 84.9k stars on GitHub
-- Built-in learning loop that creates skills from experience
-- Three-layer memory system: Agent-curated memory, Honcho dialectic user modeling, FTS5 cross-session recall
-- Support for migrating from OpenClaw via `hermes claw migrate`
-- Strong Chinese ecosystem: Orange Book tutorial, Chinese skill sets
+### Phase 3: Automatic Skill Creation
+- Identify task patterns
+- Generate skill templates
+- Automatically create SKILL.md files
 
-### Why Enhanced Learning Instead
-1. **No network dependencies**: Avoids SSL connection issues
-2. **No migration risk**: Keeps OpenClaw configuration intact
-3. **Compatible with Yuanbao**: Maintains Yuanbao plugin support
-4. **Immediate usability**: All features are ready to use
-5. **Progressive enhancement**: Hermes features can be gradually added
+## Project Benefits
 
-## Hermes Features Implemented
+### For OpenClaw Users
+- Self-learning capabilities without installing Hermes
+- Progressive upgrades without migration risks
+- Enhanced memory management
+- Automated skill optimization
 
-✅ **Three-layer memory system**: Long-term, daily, temporary memory
-✅ **Skill learning loop**: Analyze usage and optimize skills
-✅ **Automatic skill creation**: Create new skills from patterns
-✅ **Learning reports**: Generate daily improvement reports
-✅ **HEARTBEAT integration**: Scheduled learning tasks
+### For Developers
+- Open-source implementation
+- Easy to understand and modify
+- Well-documented Chinese resources
+- MIT License for reuse and modification
 
-## Hermes Features Not Implemented
+## Technical Implementation
 
-❌ **Built-in learning loop**: Hermes's dynamic skill creation (requires advanced pattern recognition)
-❌ **FTS5 cross-session memory**: Hermes's LLM summarization (requires LLM integration)
-❌ **Honcho user modeling**: Hermes's user modeling system (requires specialized algorithms)
-❌ **Automatic skill improvement**: Hermes's skill self-improvement (requires advanced learning algorithms)
+This skill implements Hermes Agent's core concepts in OpenClaw:
 
-## File Structure
+1. **Memory Layers**: MEMORY.md + HEARTBEAT.md + session logs
+2. **Skill Learning**: Recording and analyzing skill usage
+3. **Skill Creation**: Creating new skills from patterns
+4. **Learning Loop**: Automatic daily analysis and optimization
 
-```
-enhanced-learning/
-├── SKILL.md                  # Skill description
-├── README.md                 # Chinese README
-├── README_EN.md              # English README
-├── enhanced_learning.py       # Core implementation
-├── optimize.py               # Skill optimization
-├── test.py                   # Test suite
-├── usage.md                  # Usage instructions
-├── config.json               # Configuration
-├── implementation.md         # Implementation plan
-├── project-documentation.md # Complete project documentation
-├── deploy.sh                 # Deployment script
-├── LICENSE.md                # MIT License
-```
+All features are tested and ready to use immediately.
 
-## Community Benefits
+## License
 
-### For OpenClaw Community
-1. **Hermes-like functionality**: Enjoy Hermes features without installing Hermes
-2. **No network issues**: Avoid SSL connection problems
-3. **Progressive enhancement**: Gradually add Hermes features
-4. **Chinese-friendly**: Chinese documentation and code
+MIT License - see [LICENSE.md](LICENSE.md)
 
-### For Hermes Community
-1. **Implementation showcase**: See how Hermes concepts can be implemented in other frameworks
-2. **Technical exchange**: Hermes community can see OpenClaw's implementation
-3. **Chinese examples**: Provide Chinese implementation examples
+## Contributing
 
-## Future Plans
+See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidelines.
 
-### Short-term improvements (1-2 weeks)
-- Improve memory extraction algorithms
-- Enhance skill usage statistics accuracy
-- Add memory rollback and recovery functions
+## Acknowledgments
 
-### Medium-term improvements (2-4 weeks)
-- Implement skill self-improvement algorithms
-- Add LLM summarization functions
-- Add user modeling functions
-
-### Long-term improvements (4-8 weeks)
-- Implement complete self-learning loop
-- Integrate with Hermes's agentskills.io standard
-- Support Hermes format skill import
-
-## Technical Achievements
-
-1. **Hierarchical memory system**: Mimics Hermes's three-layer memory architecture
-2. **Learning loop**: Core functionality of learning from experience
-3. **Skill evolution**: Capability to create and optimize skills
-4. **Scheduled tasks**: Integrated into HEARTBEAT.md for automatic operation
-5. **Complete tests**: Ensures reliability of all functions
-
-## Conclusion
-
-Enhanced Learning successfully implements Hermes's core functionality without actually installing Hermes. This solution maintains OpenClaw's advantages (Yuanbao support, stable configuration) while introducing Hermes's advanced features (learning loop, multi-layer memory).
-
-This is the perfect implementation of "integrating with myself" – enhancing self-learning capabilities without changing the existing system.
+- **Hermes Agent**: Inspiration from Nous Research's Hermes Agent
+- **OpenClaw**: Integration with OpenClaw ecosystem
+- **Original Developers**: Created by lingzi-digital-soul
