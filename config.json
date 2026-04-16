@@ -1,0 +1,28 @@
+{
+  "memory_summary_frequency": "weekly",
+  "skill_analysis_frequency": "daily",
+  "learning_loop_enabled": true,
+  "max_memory_entries": 100,
+  "min_success_rate": 0.7,
+  "auto_skill_creation": true,
+  "logging": {
+    "enabled": true,
+    "log_dir": "/root/.openclaw/workspace/logs/learning",
+    "max_log_size": "10MB"
+  },
+  "optimization": {
+    "min_usage_count": 10,
+    "optimize_success_rate_threshold": 0.7,
+    "optimize_efficiency_threshold": 0.5
+  },
+  "backup": {
+    "enabled": true,
+    "backup_dir": "/root/.openclaw/workspace/backups/enhanced-learning",
+    "max_backup_count": 10
+  },
+  "advanced": {
+    "llm_enhanced_summary": false,
+    "pattern_recognition": true,
+    "auto_skill_generation": true
+  }
+}

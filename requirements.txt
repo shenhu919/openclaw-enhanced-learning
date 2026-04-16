@@ -1,0 +1,4 @@
+# Enhanced Learning Skill Requirements
+# Python 3.11+ is required
+
+# No external dependencies required - only standard library modules
