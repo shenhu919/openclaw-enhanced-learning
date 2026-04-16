@@ -1,0 +1,36 @@
+# Python
+*.pyc
+__pycache__/
+*.egg-info/
+dist/
+build/
+
+# Logs
+logs/
+*.log
+
+# Environment
+.env
+venv/
+virtualenv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OpenClaw specific
+openclaw.json
+*.db
+*.db-journal
+
+# Temporary files
+tmp/
+temp/
+
+# Test data
+test_data/
+
+# Personal config
+personal_config.json
