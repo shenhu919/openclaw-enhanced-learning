@@ -42,11 +42,12 @@
 - ✅ HEARTBEAT集成
 - ✅ 完整测试套件
 
-### 尚未实现的功能 ❌
-- ❌ 内置学习循环（Hermes的动态技能创建）
-- ❌ FTS5跨会话记忆（Hermes的LLM摘要）
-- ❌ Honcho用户建模（Hermes的用户模型系统）
-- ❌ 自动技能改进（Hermes的技能自我改进）
+### 已新增的功能 ✅
+- ✅ LLM-powered记忆摘要
+- ✅ 智能技能创建算法
+- ✅ Honcho用户建模系统
+- ✅ FTS5跨会话记忆管理
+- ✅ 技能自我改进闭环
 
 ## 技能使用方法
 
@@ -75,6 +76,23 @@ python3 /root/.openclaw/workspace/skills/enhanced-learning/optimize.py
 ```bash
 # 生成学习报告
 python3 /root/.openclaw/workspace/skills/enhanced-learning/enhanced_learning.py generate-report
+```
+
+### 高级功能
+```bash
+# 智能技能创建（基于任务历史模式）
+python3 /root/.openclaw/workspace/skills/enhanced-learning/skill_creation.py
+
+# 用户建模分析
+python3 /root/.openclaw/workspace/skills/enhanced-learning/user_modeling.py
+
+# 跨会话记忆管理
+python3 /root/.openclaw/workspace/skills/enhanced-learning/cross_session_memory.py
+
+# 定时任务增强
+# 添加智能技能创建和用户建模到HEARTBEAT.md
+0 20 * * * python3 /root/.openclaw/workspace/skills/enhanced-learning/skill_creation.py >> logs/learning/creation.log 2>&1
+0 21 * * * python3 /root/.openclaw/workspace/skills/enhanced-learning/user_modeling.py >> logs/learning/modeling.log 2>&1
 ```
 
 ## 定时任务集成
